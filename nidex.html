@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe6e6;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        img {
+            width: 200px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5bXF6OHR6eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cat">
+        
+        <h1 id="question">Will you be my Valentine? ❤️</h1>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="growYes()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 1.2;
+        let noTexts = ["သေချာလား?", "ထပ်စဉ်းစားပါဦး", "တကယ်ကြီးလား??", "စိတ်မကောင်းဖြစ်သွားပြီနော်", "Yes ပဲ နှိပ်လိုက်ပါတော့!"];
+        let noClickCount = 0;
+
+        function growYes() {
+            // Yes button ကို ပိုကြီးလာစေဖို့
+            yesSize += 0.5;
+            document.getElementById('yesBtn').style.fontSize = yesSize + "rem";
+            document.getElementById('yesBtn').style.padding = (yesSize * 10) + "px " + (yesSize * 20) + "px";
+
+            // No button စာသား ပြောင်းဖို့
+            if (noClickCount < noTexts.length) {
+                document.getElementById('noBtn').innerText = noTexts[noClickCount];
+                noClickCount++;
+            }
+        }
+
+        function celebrate() {
+            // Yes နှိပ်လိုက်ရင် ပေါ်လာမယ့် screen
+            document.getElementById('mainContainer').innerHTML = `
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5bXF6OHR6eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/T86p62-m8790-2/giphy.gif" alt="Yay!">
+                <h1 style="color: #d63384;">Yayyy! Love you! ❤️✨</h1>
+            `;
+        }
+    </script>
+
+</body>
+</html>
